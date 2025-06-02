@@ -1,0 +1,48 @@
+{
+  "status": {
+    "success": "✅",
+    "error": "❌",
+    "warning": "⚠️",
+    "loading": "⏳",
+    "online": "🟢",
+    "offline": "🔴"
+  },
+  "messages": {
+    "sent": "📩",
+    "upload": "📤",
+    "download": "📥",
+    "locked": "🔒",
+    "unlocked": "🔓"
+  },
+  "development": {
+    "tools": "🛠️",
+    "bug": "🐛",
+    "deploy": "🚀",
+    "save": "💾",
+    "package": "📦",
+    "testing": "🧪",
+    "refactor": "♻️"
+  },
+  "git": {
+    "docs": "📝",
+    "bugfix": "🐞",
+    "feature": "✨",
+    "cleanup": "🔥",
+    "hotfix": "🚑",
+    "config": "🔧"
+  },
+  "tasks": {
+    "done": "☑️",
+    "progress": "🕒",
+    "hold": "💤",
+    "urgent": "❗",
+		"flag": "🏁"
+  },
+	"devices" : {
+		"kompass" : "🧭",
+		"parabol" : "📡",
+		"data" : "📈",
+		"termometer" : "🌡️",
+		"microskop" : "🔬"
+	}
+}

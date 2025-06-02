@@ -1,7 +1,14 @@
 set number
 set mouse=
-nmap <c-s> :w<CR>
+set encoding=utf-8
+set termencoding=utf-8
+set fileencoding=utf-8
+noremap <c-s> :w<CR>
 imap <c-s> <Esc>:w<CR>a
+noremap <c-m> <c-w>w
+noremap 9 k+
+noremap 0 $
+nmap <c-t> <cmd>Telescope live_grep<cr>
 call plug#begin()
   Plug 'JuliaEditorSupport/julia-vim'
   Plug 'folke/tokyonight.nvim'
@@ -11,11 +18,20 @@ call plug#begin()
 	Plug 'nvim-lualine/lualine.nvim'
 	Plug 'nvim-tree/nvim-web-devicons'
 	Plug 'nvim-telescope/telescope.nvim', { 'tag': '0.1.8' }
+	Plug 'Exafunction/codeium.vim', { 'branch': 'main' }
 call plug#end()
 set tabstop=2
 set shiftwidth=2
 set clipboard=unnamedplus
 colorscheme lunaperche
+
+let g:codeium_enabled = v:false
+let g:codeium_disable_bindings = 1
+imap <script><silent><nowait><expr> <C-g> codeium#Accept()
+imap <c-l>   <Cmd>call codeium#CycleCompletions(1)<CR>
+imap <c-h>   <Cmd>call codeium#CycleCompletions(-1)<CR>
+imap <c-x>   <Cmd>call codeium#Clear()<CR>
+
 lua << END
 require('lualine').setup {
   options = {
