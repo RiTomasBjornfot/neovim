@@ -1,7 +1,6 @@
 set number
 set mouse=
 set encoding=utf-8
-set termencoding=utf-8
 set fileencoding=utf-8
 noremap <c-s> :w<CR>
 imap <c-s> <Esc>:w<CR>a
@@ -19,7 +18,24 @@ call plug#begin()
 	Plug 'nvim-tree/nvim-web-devicons'
 	Plug 'nvim-telescope/telescope.nvim', { 'tag': '0.1.8' }
 	Plug 'Exafunction/codeium.vim', { 'branch': 'main' }
+	Plug 'rust-lang/rust.vim'
+	Plug 'neoclide/coc.nvim', {'branch': 'release'}
+	Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+	Plug 'simrat39/rust-tools.nvim'
+	Plug 'mfussenegger/nvim-dap'
+	Plug 'rcarriga/nvim-dap-ui'
+	Plug 'neovim/nvim-lspconfig'
+
 call plug#end()
+
+
+" Använd <Tab> för att navigera genom förslag
+inoremap <silent><expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <silent><expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<C-h>"
+
+" Använd <CR> för att bekräfta valda förslag
+inoremap <silent><expr> <CR> pumvisible() ? coc#pum#confirm() : "\<C-g>u\<CR>"
+
 set tabstop=2
 set shiftwidth=2
 set clipboard=unnamedplus
@@ -73,5 +89,27 @@ require('lualine').setup {
   inactive_winbar = {},
   extensions = {}
 }
+
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "rust",
+  callback = function()
+		local util = require("lspconfig.util")
+		vim.lsp.start({
+			name = "rust_analyzer",
+			cmd = { "rust-analyzer" },
+			root_dir = util.root_pattern("Cargo.toml"),
+			settings = {
+				["rust-analyzer"] = {
+					cargo = {
+						allFeatures = true,
+					},
+				},
+			},
+		})
+  end,
+})
+
+
 END
 
